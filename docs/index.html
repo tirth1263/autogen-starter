@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A minimal Microsoft AutoGen starter powered by Nebius Token Factory."
+    />
+    <title>AutoGen Starter</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="AutoGen Starter home">
+        <span class="brand-mark">AS</span>
+        <span>AutoGen Starter</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#install">Install</a>
+        <a href="#usage">Usage</a>
+        <a href="#flow">Flow</a>
+        <a href="https://github.com/tirth1263/autogen-starter" target="_blank" rel="noreferrer">
+          GitHub
+        </a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <img class="hero-image" src="assets/hero.png" alt="AI agent workflow on a developer desk" />
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Microsoft AutoGen + Nebius Token Factory</p>
+          <h1>AutoGen Starter</h1>
+          <p class="hero-copy">
+            A focused Python starter that wires an AutoGen `AssistantAgent` to an
+            OpenAI-compatible Nebius model, gives it a real tool, and streams the
+            result in your terminal.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://github.com/tirth1263/autogen-starter" target="_blank" rel="noreferrer">
+              <i data-lucide="github" aria-hidden="true"></i>
+              <span>View Repo</span>
+            </a>
+            <a class="button secondary" href="#install">
+              <i data-lucide="terminal" aria-hidden="true"></i>
+              <span>Quick Start</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section intro-band" aria-label="Project summary">
+        <div class="section-inner metrics">
+          <div>
+            <span class="metric-value">1</span>
+            <span class="metric-label">AssistantAgent</span>
+          </div>
+          <div>
+            <span class="metric-value">1</span>
+            <span class="metric-label">Python tool</span>
+          </div>
+          <div>
+            <span class="metric-value">0</span>
+            <span class="metric-label">local servers required</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="install">
+        <div class="section-inner two-column">
+          <div class="section-copy">
+            <p class="eyebrow">Install</p>
+            <h2>Clone, configure, run.</h2>
+            <p>
+              The starter follows the same simple path as the reference: install the
+              Python dependencies, copy `.env.example`, add `NEBIUS_API_KEY`, and run
+              `main.py`.
+            </p>
+          </div>
+
+          <div class="code-stack" aria-label="Installation commands">
+            <div class="code-block">
+              <button class="icon-button copy-button" type="button" aria-label="Copy clone commands" data-copy-target="clone-code">
+                <i data-lucide="copy" aria-hidden="true"></i>
+              </button>
+              <pre id="clone-code"><code>git clone https://github.com/tirth1263/autogen-starter.git
+cd autogen-starter
+
+pip install -r requirements.txt
+# or: uv sync</code></pre>
+            </div>
+
+            <div class="code-block">
+              <button class="icon-button copy-button" type="button" aria-label="Copy env commands" data-copy-target="env-code">
+                <i data-lucide="copy" aria-hidden="true"></i>
+              </button>
+              <pre id="env-code"><code>cp .env.example .env
+# set NEBIUS_API_KEY</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section muted" id="usage">
+        <div class="section-inner two-column reverse">
+          <div class="code-stack" aria-label="Usage commands">
+            <div class="code-block">
+              <button class="icon-button copy-button" type="button" aria-label="Copy run command" data-copy-target="usage-code">
+                <i data-lucide="copy" aria-hidden="true"></i>
+              </button>
+              <pre id="usage-code"><code>python main.py</code></pre>
+            </div>
+            <div class="query-list">
+              <p>"What time is it right now?"</p>
+              <p>"Write a haiku about distributed systems."</p>
+              <p>"Explain multi-agent orchestration in one paragraph."</p>
+            </div>
+          </div>
+
+          <div class="section-copy">
+            <p class="eyebrow">Usage</p>
+            <h2>Ask once, stream everything.</h2>
+            <p>
+              AutoGen's `Console` renders the user message, tool-call events, tool
+              output, final response, and usage stats as they arrive from the agent.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="flow">
+        <div class="section-inner">
+          <div class="section-copy narrow">
+            <p class="eyebrow">Flow</p>
+            <h2>Small enough to inspect in one sitting.</h2>
+            <p>
+              The project keeps the moving parts visible, so it is easy to extend
+              into more tools, richer agents, or a larger team workflow.
+            </p>
+          </div>
+
+          <div class="flow-grid" aria-label="Agent workflow">
+            <article>
+              <i data-lucide="message-square" aria-hidden="true"></i>
+              <h3>User task</h3>
+              <p>A plain prompt is passed into `assistant.run_stream()`.</p>
+            </article>
+            <article>
+              <i data-lucide="bot" aria-hidden="true"></i>
+              <h3>AssistantAgent</h3>
+              <p>The agent receives the model client, system prompt, and tool list.</p>
+            </article>
+            <article>
+              <i data-lucide="wrench" aria-hidden="true"></i>
+              <h3>Tool call</h3>
+              <p>`get_current_time` runs when the model asks for current time.</p>
+            </article>
+            <article>
+              <i data-lucide="radio" aria-hidden="true"></i>
+              <h3>Streaming output</h3>
+              <p>`Console` prints events and the final reflected response.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Built for `tirth1263/autogen-starter`.</span>
+      <a href="https://microsoft.github.io/autogen/" target="_blank" rel="noreferrer">AutoGen docs</a>
+      <a href="https://docs.tokenfactory.nebius.com/" target="_blank" rel="noreferrer">Nebius docs</a>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
